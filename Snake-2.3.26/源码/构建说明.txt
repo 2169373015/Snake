@@ -1,0 +1,16 @@
+重新编译（无需安装 Visual Studio，用系统自带 csc）：
+
+& "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" `
+  /nologo /target:winexe /optimize+ /codepage:65001 `
+  /win32icon:"..\snake.ico" /out:"..\Tanchi.exe" `
+  /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll SnakeGame.cs
+
+图标可用 make-icon.ps1 重新生成：pwsh -File .\make-icon.ps1
+（脚本内路径为当前安装位置 C:\Tanchi-2.3.26，改目录时一并修改）
+
+调试开关（编译后可用）：
+  Tanchi.exe -shot 预览.png 0     导出「开始界面」截图
+  Tanchi.exe -shot 预览.png 1     导出「游戏中」截图（含 4 名 AI）
+  Tanchi.exe -shot 预览.png 2     导出「游戏结束」截图
+  Tanchi.exe -sim 日志.txt 300    无窗口跑 300 秒逻辑自测（AI、碰撞、吃食），输出统计日志
+  Tanchi.exe -wav 测试.wav        单独生成那段 16 秒循环音乐，方便试听
