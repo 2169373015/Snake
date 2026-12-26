@@ -1,0 +1,37 @@
+编译命令（.NET Framework 4.0 csc，C# 5 语法）
+============================================================
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe ^
+  /nologo /target:winexe /optimize+ /platform:anycpu ^
+  /win32icon:E:\Snake-Online\snake.ico ^
+  /codepage:65001 ^
+  /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
+  /out:TanchiOnline.exe ^
+  SnakeGame.cs SnakeNet.cs SnakeOnline.cs
+
+说明
+----
+· /codepage:65001 必须加，源码是 UTF-8，不加会把中文读成乱码。
+· C# 5 语法上限：不能用 $"..." 字符串插值、?. 空引用运算符、表达式体成员、out var。
+· 三个文件合起来才是一个程序：
+    SnakeGame.cs   原版游戏主体，改成 partial class，加了几处联机钩子
+    SnakeNet.cs    网络底层（TCP 收发、分帧）
+    SnakeOnline.cs 联机业务（开房、加入、快照、人控蛇）
+· 编译产物被占用时会报 CS0016，先把正在运行的进程关掉再编译。
+
+联机协议（方便以后自己扩）
+----
+分帧：ASCII 十进制长度 + '\n' + UTF-8 正文
+
+客户端 → 房主
+  HI|昵称
+  D|dx|dy          方向输入
+  R                申请重生
+
+房主 → 客户端
+  OK|玩家编号
+  SNAP|状态|分数|等级|每格毫秒
+  P|编号|是否真人|颜色ARGB|dx|dy|节点数|然后一串 x|y
+  F|食物数量|然后一串 x|y
+  END
+
+状态值：0=准备 1=运行 2=暂停 3=死亡
